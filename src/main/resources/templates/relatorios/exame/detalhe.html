@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org" lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <title>Detalhe do Exame</title>
+    <style th:replace="~{relatorios/fragments/layout :: estilos}"></style>
+</head>
+<body>
+
+<table th:replace="~{relatorios/fragments/layout :: cabecalho('Detalhe do Exame', 'Ficha Cadastral e Dados Associados')}"></table>
+
+<div class="secao-titulo">Dados do Exame</div>
+
+<table class="ficha">
+    <tr>
+        <th>Identificador</th>
+        <td class="mono" th:text="${exame.id}">00000000-0000-0000-0000-000000000000</td>
+    </tr>
+    <tr>
+        <th>Nome</th>
+        <td th:text="${exame.nome}">Hemograma Completo</td>
+    </tr>
+    <tr>
+        <th>Descrição</th>
+        <td th:text="${#strings.isEmpty(exame.descricao) ? 'Não informada' : exame.descricao}">Descrição</td>
+    </tr>
+</table>
+
+<div class="secao-titulo">Tipo de Exame Associado</div>
+
+<table class="ficha">
+    <tr>
+        <th>Identificador</th>
+        <td class="mono" th:text="${exame.tipoExame.id}">00000000-0000-0000-0000-000000000000</td>
+    </tr>
+    <tr>
+        <th>Código</th>
+        <td><span class="badge mono" th:text="${exame.tipoExame.codigo}">0001</span></td>
+    </tr>
+    <tr>
+        <th>Nome</th>
+        <td th:text="${exame.tipoExame.nome}">Hematologia</td>
+    </tr>
+    <tr>
+        <th>Descrição</th>
+        <td th:text="${#strings.isEmpty(exame.tipoExame.descricao) ? 'Não informada' : exame.tipoExame.descricao}">Descrição</td>
+    </tr>
+</table>
+
+<div class="secao-titulo">
+    Pedidos em que o Exame foi Solicitado (<span th:text="${#lists.size(pedidos)}">0</span>)
+</div>
+
+<div th:if="${#lists.isEmpty(pedidos)}">
+    <div th:replace="~{relatorios/fragments/layout :: vazio('Nenhum pedido associado a este exame.')}"></div>
+</div>
+
+<table class="dados" th:unless="${#lists.isEmpty(pedidos)}">
+    <thead>
+    <tr>
+        <th class="col-num">#</th>
+        <th style="width: 16%;">Data do Pedido</th>
+        <th style="width: 34%;">Paciente</th>
+        <th style="width: 20%;">CPF</th>
+        <th>Identificador do Pedido</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="pedido, stat : ${pedidos}" th:classappend="${stat.even} ? 'par'">
+        <td class="col-num" th:text="${stat.count}">1</td>
+        <td th:text="${#temporals.format(pedido.dataPedido, 'dd/MM/yyyy')}">01/01/2026</td>
+        <td th:text="${pedido.paciente.nome}">Maria da Silva</td>
+        <td class="mono" th:text="${formatador.cpf(pedido.paciente.cpf)}">000.000.000-00</td>
+        <td class="mono" th:text="${pedido.id}">00000000-0000-0000-0000-000000000000</td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>

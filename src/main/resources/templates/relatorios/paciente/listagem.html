@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org" lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <title>Relatório de Pacientes</title>
+    <style th:replace="~{relatorios/fragments/layout :: estilos}"></style>
+</head>
+<body>
+
+<table th:replace="~{relatorios/fragments/layout :: cabecalho('Relatório de Pacientes', 'Listagem Geral')}"></table>
+
+<div th:replace="~{relatorios/fragments/layout :: filtros(${filtros})}"></div>
+
+<div class="resumo-barra">
+    Total de registros encontrados: <strong th:text="${#lists.size(pacientes)}">0</strong>
+</div>
+
+<div th:if="${#lists.isEmpty(pacientes)}">
+    <div th:replace="~{relatorios/fragments/layout :: vazio('Nenhum paciente encontrado para os filtros informados.')}"></div>
+</div>
+
+<table class="dados" th:unless="${#lists.isEmpty(pacientes)}">
+    <thead>
+    <tr>
+        <th class="col-num">#</th>
+        <th style="width: 40%;">Nome</th>
+        <th style="width: 22%;">CPF</th>
+        <th style="width: 18%;">Nascimento</th>
+        <th>Sexo</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="paciente, stat : ${pacientes}" th:classappend="${stat.even} ? 'par'">
+        <td class="col-num" th:text="${stat.count}">1</td>
+        <td th:text="${paciente.nome}">Maria da Silva</td>
+        <td class="mono" th:text="${formatador.cpf(paciente.cpf)}">000.000.000-00</td>
+        <td th:text="${#temporals.format(paciente.dataNascimento, 'dd/MM/yyyy')}">01/01/1990</td>
+        <td th:text="${formatador.sexo(paciente.sexo)}">Feminino</td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>

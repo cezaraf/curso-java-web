@@ -1,0 +1,14 @@
+### RELATÓRIO DE LISTAGEM DE PACIENTES (SEM FILTRO)
+GET http://localhost:8080/api/v1/paciente/relatorio
+Authorization: Bearer {{access_token}}
+Accept: application/pdf, application/json
+
+### RELATÓRIO DE LISTAGEM DE PACIENTES (COM FILTROS)
+GET http://localhost:8080/api/v1/paciente/relatorio?nome=maria&sexo=FEMININO
+Authorization: Bearer {{access_token}}
+Accept: application/pdf, application/json
+
+### RELATÓRIO DETALHADO DE PACIENTE
+GET http://localhost:8080/api/v1/paciente/a1b2c3d4-e5f6-4789-a012-3456789abcde/relatorio
+Authorization: Bearer {{access_token}}
+Accept: application/pdf, application/json

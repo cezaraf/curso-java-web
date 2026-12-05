@@ -5,6 +5,6 @@ Content-Type: application/json
 Accept: application/json
 
 {
-  "codigo": "0003",
-  "nome": "Exame de Plasma"
+  "codigo": "1234",
+  "nome": "Exame de Xpto"
 }

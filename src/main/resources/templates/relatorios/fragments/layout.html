@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org" lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <title>Layout de Relatórios</title>
+
+    <style th:fragment="estilos">
+        @page {
+            size: A4;
+            margin: 18mm 14mm 20mm 14mm;
+            @bottom-left {
+                content: "Neovita Laboratório — Relatório Oficial";
+                font-family: Helvetica, Arial, sans-serif;
+                font-size: 8pt;
+                color: #64748B;
+            }
+            @bottom-right {
+                content: "Página " counter(page) " de " counter(pages);
+                font-family: Helvetica, Arial, sans-serif;
+                font-size: 8pt;
+                color: #64748B;
+            }
+        }
+
+        body {
+            font-family: Helvetica, Arial, sans-serif;
+            font-size: 9.5pt;
+            color: #1E293B;
+            line-height: 1.45;
+            margin: 0;
+            padding: 0;
+        }
+
+        .cabecalho {
+            width: 100%;
+            border-collapse: collapse;
+            border-bottom: 2px solid #0F4C5C;
+            padding-bottom: 10px;
+            margin-bottom: 16px;
+        }
+
+        .cabecalho td {
+            vertical-align: bottom;
+            padding-bottom: 10px;
+        }
+
+        .marca {
+            font-size: 16pt;
+            font-weight: bold;
+            color: #0F4C5C;
+            letter-spacing: 0.5px;
+        }
+
+        .marca-sub {
+            font-size: 8pt;
+            color: #1B7F79;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .titulo-area {
+            text-align: right;
+        }
+
+        .titulo-relatorio {
+            font-size: 13pt;
+            font-weight: bold;
+            color: #0F4C5C;
+            margin: 0;
+        }
+
+        .subtitulo-relatorio {
+            font-size: 8.5pt;
+            color: #475569;
+            margin: 2px 0 0 0;
+        }
+
+        .data-geracao {
+            font-size: 8pt;
+            color: #64748B;
+            margin-top: 3px;
+        }
+
+        .filtros-box {
+            background-color: #F1F7F8;
+            border: 1px solid #CBD5E1;
+            border-left: 3px solid #1B7F79;
+            padding: 8px 12px;
+            margin-bottom: 14px;
+            font-size: 8.5pt;
+        }
+
+        .filtros-titulo {
+            font-weight: bold;
+            color: #0F4C5C;
+            margin-bottom: 4px;
+            text-transform: uppercase;
+            font-size: 7.5pt;
+            letter-spacing: 0.5px;
+        }
+
+        .filtro-item {
+            display: inline-block;
+            background-color: #FFFFFF;
+            border: 1px solid #CBD5E1;
+            padding: 2px 7px;
+            margin: 2px 6px 2px 0;
+            border-radius: 3px;
+        }
+
+        .filtro-chave {
+            font-weight: bold;
+            color: #0F4C5C;
+        }
+
+        .sem-filtros {
+            color: #64748B;
+            font-style: italic;
+        }
+
+        .secao-titulo {
+            font-size: 10.5pt;
+            font-weight: bold;
+            color: #0F4C5C;
+            border-bottom: 1px solid #CBD5E1;
+            padding-bottom: 4px;
+            margin: 18px 0 10px 0;
+            page-break-after: avoid;
+        }
+
+        .resumo-barra {
+            font-size: 8.5pt;
+            color: #475569;
+            margin-bottom: 8px;
+        }
+
+        .resumo-barra strong {
+            color: #0F4C5C;
+        }
+
+        table.dados {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 6px;
+            margin-bottom: 14px;
+            font-size: 8.8pt;
+        }
+
+        table.dados thead {
+            display: table-header-group;
+        }
+
+        table.dados tr {
+            page-break-inside: avoid;
+        }
+
+        table.dados th {
+            background-color: #0F4C5C;
+            color: #FFFFFF;
+            text-align: left;
+            padding: 7px 8px;
+            font-weight: bold;
+            font-size: 8.2pt;
+            border: 1px solid #0F4C5C;
+        }
+
+        table.dados td {
+            padding: 6px 8px;
+            border: 1px solid #D8E2E6;
+            vertical-align: top;
+            word-wrap: break-word;
+        }
+
+        table.dados tbody tr.par {
+            background-color: #F6FAFA;
+        }
+
+        .ficha {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 14px;
+            border: 1px solid #CBD5E1;
+            page-break-inside: avoid;
+        }
+
+        .ficha th {
+            width: 24%;
+            background-color: #F1F7F8;
+            color: #0F4C5C;
+            text-align: left;
+            padding: 6px 10px;
+            border: 1px solid #D8E2E6;
+            font-size: 8.5pt;
+            font-weight: bold;
+            vertical-align: top;
+        }
+
+        .ficha td {
+            padding: 6px 10px;
+            border: 1px solid #D8E2E6;
+            font-size: 9pt;
+            vertical-align: top;
+        }
+
+        .bloco-associado {
+            border: 1px solid #D8E2E6;
+            margin-bottom: 12px;
+            page-break-inside: avoid;
+        }
+
+        .bloco-associado-cabecalho {
+            background-color: #F1F7F8;
+            padding: 6px 10px;
+            border-bottom: 1px solid #D8E2E6;
+            font-weight: bold;
+            color: #0F4C5C;
+            font-size: 9pt;
+        }
+
+        .bloco-associado-corpo {
+            padding: 8px 10px;
+        }
+
+        .badge {
+            display: inline-block;
+            background-color: #E2F1F0;
+            color: #0F4C5C;
+            border: 1px solid #B7D8D6;
+            padding: 1px 6px;
+            border-radius: 3px;
+            font-size: 8pt;
+            font-weight: bold;
+        }
+
+        .vazio {
+            background-color: #F8FAFC;
+            border: 1px dashed #CBD5E1;
+            padding: 14px;
+            text-align: center;
+            color: #64748B;
+            font-style: italic;
+            margin: 10px 0;
+        }
+
+        .texto-mutado {
+            color: #64748B;
+            font-size: 8pt;
+        }
+
+        .mono {
+            font-family: "Courier New", Courier, monospace;
+            font-size: 8.2pt;
+        }
+
+        .col-num {
+            width: 30px;
+            text-align: center;
+        }
+
+        .col-centro {
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<table class="cabecalho" th:fragment="cabecalho(titulo, subtitulo)">
+    <tr>
+        <td>
+            <div class="marca">NEOVITA</div>
+            <div class="marca-sub">Laboratório de Análises Clínicas</div>
+        </td>
+        <td class="titulo-area">
+            <div class="titulo-relatorio" th:text="${titulo}">Título do Relatório</div>
+            <div class="subtitulo-relatorio" th:text="${subtitulo}">Subtítulo do Relatório</div>
+            <div class="data-geracao">
+                Gerado em: <span th:text="${#temporals.format(dataGeracao, 'dd/MM/yyyy HH:mm')}">01/01/2026 12:00</span>
+            </div>
+        </td>
+    </tr>
+</table>
+
+<div class="filtros-box" th:fragment="filtros(filtros)">
+    <div class="filtros-titulo">Filtros Aplicados</div>
+    <div th:if="${!#maps.isEmpty(filtros)}">
+        <span class="filtro-item" th:each="filtro : ${filtros}">
+            <span class="filtro-chave" th:text="${filtro.key} + ': '">Filtro: </span>
+            <span th:text="${filtro.value}">Valor</span>
+        </span>
+    </div>
+    <div class="sem-filtros" th:if="${#maps.isEmpty(filtros)}">
+        Nenhum filtro aplicado (exibindo todos os registros ativos).
+    </div>
+</div>
+
+<div class="vazio" th:fragment="vazio(mensagem)" th:text="${mensagem}">
+    Nenhum registro encontrado.
+</div>
+
+</body>
+</html>

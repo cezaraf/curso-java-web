@@ -1,8 +1,16 @@
 {
   "realm": "neovita",
+  "displayName": "Neovita",
   "enabled": true,
   "sslRequired": "external",
   "accessTokenLifespan": 1800,
+  "loginTheme": "neovita-theme",
+  "internationalizationEnabled": true,
+  "supportedLocales": [
+    "pt-BR",
+    "en"
+  ],
+  "defaultLocale": "pt-BR",
   "roles": {
     "realm": [
       {

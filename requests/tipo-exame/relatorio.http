@@ -1,0 +1,14 @@
+### RELATÓRIO DE LISTAGEM DE TIPOS DE EXAME (SEM FILTRO)
+GET http://localhost:8080/api/v1/tipo-exame/relatorio
+Authorization: Bearer {{access_token}}
+Accept: application/pdf, application/json
+
+### RELATÓRIO DE LISTAGEM DE TIPOS DE EXAME (COM FILTROS)
+GET http://localhost:8080/api/v1/tipo-exame/relatorio?nome=URINA&codigo=2
+Authorization: Bearer {{access_token}}
+Accept: application/pdf, application/json
+
+### RELATÓRIO DETALHADO DE TIPO DE EXAME
+GET http://localhost:8080/api/v1/tipo-exame/5fb7fde4-f551-48ca-bf7a-36ad28b7dc12/relatorio
+Authorization: Bearer {{access_token}}
+Accept: application/pdf, application/json

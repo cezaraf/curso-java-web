@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org" lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <title>Detalhe do Tipo de Exame</title>
+    <style th:replace="~{relatorios/fragments/layout :: estilos}"></style>
+</head>
+<body>
+
+<table th:replace="~{relatorios/fragments/layout :: cabecalho('Detalhe do Tipo de Exame', 'Ficha Cadastral e Exames Associados')}"></table>
+
+<div class="secao-titulo">Dados do Tipo de Exame</div>
+
+<table class="ficha">
+    <tr>
+        <th>Identificador</th>
+        <td class="mono" th:text="${tipoExame.id}">00000000-0000-0000-0000-000000000000</td>
+    </tr>
+    <tr>
+        <th>Código</th>
+        <td><span class="badge mono" th:text="${tipoExame.codigo}">0001</span></td>
+    </tr>
+    <tr>
+        <th>Nome</th>
+        <td th:text="${tipoExame.nome}">Hematologia</td>
+    </tr>
+    <tr>
+        <th>Descrição</th>
+        <td th:text="${#strings.isEmpty(tipoExame.descricao) ? 'Não informada' : tipoExame.descricao}">Descrição</td>
+    </tr>
+</table>
+
+<div class="secao-titulo">
+    Exames Associados (<span th:text="${#lists.size(exames)}">0</span>)
+</div>
+
+<div th:if="${#lists.isEmpty(exames)}">
+    <div th:replace="~{relatorios/fragments/layout :: vazio('Nenhum exame associado a este tipo de exame.')}"></div>
+</div>
+
+<table class="dados" th:unless="${#lists.isEmpty(exames)}">
+    <thead>
+    <tr>
+        <th class="col-num">#</th>
+        <th style="width: 34%;">Nome do Exame</th>
+        <th>Descrição</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="exame, stat : ${exames}" th:classappend="${stat.even} ? 'par'">
+        <td class="col-num" th:text="${stat.count}">1</td>
+        <td th:text="${exame.nome}">Hemograma Completo</td>
+        <td th:text="${#strings.isEmpty(exame.descricao) ? '—' : exame.descricao}">Descrição</td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>

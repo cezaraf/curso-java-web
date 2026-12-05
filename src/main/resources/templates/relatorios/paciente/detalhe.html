@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org" lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <title>Detalhe do Paciente</title>
+    <style th:replace="~{relatorios/fragments/layout :: estilos}"></style>
+</head>
+<body>
+
+<table th:replace="~{relatorios/fragments/layout :: cabecalho('Detalhe do Paciente', 'Ficha Cadastral e Histórico de Pedidos')}"></table>
+
+<div class="secao-titulo">Dados do Paciente</div>
+
+<table class="ficha">
+    <tr>
+        <th>Identificador</th>
+        <td class="mono" th:text="${paciente.id}">00000000-0000-0000-0000-000000000000</td>
+    </tr>
+    <tr>
+        <th>Nome</th>
+        <td th:text="${paciente.nome}">Maria da Silva</td>
+    </tr>
+    <tr>
+        <th>CPF</th>
+        <td class="mono" th:text="${formatador.cpf(paciente.cpf)}">000.000.000-00</td>
+    </tr>
+    <tr>
+        <th>Data de Nascimento</th>
+        <td th:text="${#temporals.format(paciente.dataNascimento, 'dd/MM/yyyy')}">01/01/1990</td>
+    </tr>
+    <tr>
+        <th>Sexo</th>
+        <td th:text="${formatador.sexo(paciente.sexo)}">Feminino</td>
+    </tr>
+</table>
+
+<div class="secao-titulo">
+    Pedidos Realizados (<span th:text="${#lists.size(pedidos)}">0</span>)
+</div>
+
+<div th:if="${#lists.isEmpty(pedidos)}">
+    <div th:replace="~{relatorios/fragments/layout :: vazio('Nenhum pedido registrado para este paciente.')}"></div>
+</div>
+
+<div th:unless="${#lists.isEmpty(pedidos)}">
+    <div class="bloco-associado" th:each="pedido, stat : ${pedidos}">
+        <div class="bloco-associado-cabecalho">
+            Pedido #<span th:text="${stat.count}">1</span> —
+            Data: <span th:text="${#temporals.format(pedido.dataPedido, 'dd/MM/yyyy')}">01/01/2026</span>
+            <span class="texto-mutado mono" th:text="' (' + ${pedido.id} + ')'"></span>
+        </div>
+        <div class="bloco-associado-corpo">
+            <div th:if="${#lists.isEmpty(pedido.exames)}" class="texto-mutado">
+                Nenhum exame vinculado a este pedido.
+            </div>
+            <table class="dados" style="margin: 0;" th:unless="${#lists.isEmpty(pedido.exames)}">
+                <thead>
+                <tr>
+                    <th class="col-num">#</th>
+                    <th style="width: 34%;">Exame</th>
+                    <th style="width: 26%;">Tipo de Exame</th>
+                    <th>Descrição</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="exame, exStat : ${pedido.exames}" th:classappend="${exStat.even} ? 'par'">
+                    <td class="col-num" th:text="${exStat.count}">1</td>
+                    <td th:text="${exame.nome}">Hemograma Completo</td>
+                    <td>
+                        <span class="badge mono" th:text="${exame.tipoExame.codigo}">0001</span>
+                        <span th:text="' ' + ${exame.tipoExame.nome}">Hematologia</span>
+                    </td>
+                    <td th:text="${#strings.isEmpty(exame.descricao) ? '—' : exame.descricao}">Descrição</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

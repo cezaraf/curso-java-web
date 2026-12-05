@@ -11,9 +11,9 @@ import java.util.Map;
 import static dev.cezar.javaweb.api.base.SpecificationHelper.ilike;
 
 @NoArgsConstructor(access = AccessLevel.PRIVATE)
-class TipoExameSpecificationBuilder {
+public class TipoExameSpecificationBuilder {
 
-    static Specification<TipoExameEntity> build(Map<String, String> parametros) {
+    public static Specification<TipoExameEntity> build(Map<String, String> parametros) {
         var nome = parametros.get("nome");
         var codigo = parametros.get("codigo");
         return buildNomeSpecification(nome)

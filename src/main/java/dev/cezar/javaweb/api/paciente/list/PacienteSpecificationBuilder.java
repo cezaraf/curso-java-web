@@ -13,7 +13,7 @@ import static dev.cezar.javaweb.api.base.SpecificationHelper.ilike;
 @NoArgsConstructor(access = AccessLevel.PRIVATE)
 public class PacienteSpecificationBuilder {
 
-    static Specification<PacienteEntity> build(Map<String, String> parametros) {
+    public static Specification<PacienteEntity> build(Map<String, String> parametros) {
         var nome = parametros.get("nome");
         var cpf = parametros.get("cpf");
         var sexo = parametros.get("sexo");

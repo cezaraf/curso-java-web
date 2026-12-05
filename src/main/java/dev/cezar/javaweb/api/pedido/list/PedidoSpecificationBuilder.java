@@ -17,7 +17,7 @@ import static dev.cezar.javaweb.api.base.SpecificationHelper.ilike;
 @NoArgsConstructor(access = AccessLevel.PRIVATE)
 public class PedidoSpecificationBuilder {
 
-    static Specification<PedidoEntity> build(Map<String, String> parametros) {
+    public static Specification<PedidoEntity> build(Map<String, String> parametros) {
         var pacienteId = parametros.get("pacienteId");
         var pacienteNome = parametros.get("pacienteNome");
         var dataPedido = parametros.get("dataPedido");

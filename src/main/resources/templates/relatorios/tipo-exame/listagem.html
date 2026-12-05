@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org" lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <title>Relatório de Tipos de Exame</title>
+    <style th:replace="~{relatorios/fragments/layout :: estilos}"></style>
+</head>
+<body>
+
+<table th:replace="~{relatorios/fragments/layout :: cabecalho('Relatório de Tipos de Exame', 'Listagem Geral')}"></table>
+
+<div th:replace="~{relatorios/fragments/layout :: filtros(${filtros})}"></div>
+
+<div class="resumo-barra">
+    Total de registros encontrados: <strong th:text="${#lists.size(tiposExame)}">0</strong>
+</div>
+
+<div th:if="${#lists.isEmpty(tiposExame)}">
+    <div th:replace="~{relatorios/fragments/layout :: vazio('Nenhum tipo de exame encontrado para os filtros informados.')}"></div>
+</div>
+
+<table class="dados" th:unless="${#lists.isEmpty(tiposExame)}">
+    <thead>
+    <tr>
+        <th class="col-num">#</th>
+        <th style="width: 14%;">Código</th>
+        <th style="width: 30%;">Nome</th>
+        <th>Descrição</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="tipo, stat : ${tiposExame}" th:classappend="${stat.even} ? 'par'">
+        <td class="col-num" th:text="${stat.count}">1</td>
+        <td><span class="badge mono" th:text="${tipo.codigo}">0001</span></td>
+        <td th:text="${tipo.nome}">Hematologia</td>
+        <td th:text="${#strings.isEmpty(tipo.descricao) ? '—' : tipo.descricao}">Descrição</td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>

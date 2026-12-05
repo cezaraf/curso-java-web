@@ -50,6 +50,7 @@ services:
       - "8180:8080"
     volumes:
       - ./keycloak/realm:/opt/keycloak/data/import:ro
+      - ./keycloak/themes/neovita-theme:/opt/keycloak/themes/neovita-theme:ro
     depends_on:
       keycloak-db-init:
         condition: service_completed_successfully
