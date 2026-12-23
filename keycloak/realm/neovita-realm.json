@@ -122,7 +122,8 @@
       "standardFlowEnabled": true,
       "directAccessGrantsEnabled": true,
       "redirectUris": [
-        "http://localhost:*"
+        "http://localhost:*",
+        "${KC_HOSTNAME}/*"
       ],
       "webOrigins": [
         "*"

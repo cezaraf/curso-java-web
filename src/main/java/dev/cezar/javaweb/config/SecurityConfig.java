@@ -49,17 +49,25 @@ public class SecurityConfig {
 
     /**
      * Decoder com validação de issuer (padrão) e de audience: só aceita tokens emitidos para a API.
-     * Criado de forma lazy (via issuer) para não consultar o Keycloak no startup.
+     * Quando jwk-set-uri é informado, busca as chaves por essa URL interna mantendo a validação do issuer externo.
+     * Criado de forma lazy para não consultar o Keycloak no startup.
      */
     @Bean
     JwtDecoder jwtDecoder(@Value("${spring.security.oauth2.resourceserver.jwt.issuer-uri}") String issuer,
+                          @Value("${spring.security.oauth2.resourceserver.jwt.jwk-set-uri:}") String jwkSetUri,
                           @Value("${neovita.security.client-id}") String clientId) {
         var audience = new JwtClaimValidator<Collection<String>>(JwtClaimNames.AUD,
                 aud -> aud != null && aud.contains(clientId));
+        var validator = new DelegatingOAuth2TokenValidator<>(
+                JwtValidators.createDefaultWithIssuer(issuer), audience);
+        if (jwkSetUri != null && !jwkSetUri.isBlank()) {
+            NimbusJwtDecoder decoder = NimbusJwtDecoder.withJwkSetUri(jwkSetUri).build();
+            decoder.setJwtValidator(validator);
+            return decoder;
+        }
         return new SupplierJwtDecoder(() -> {
             NimbusJwtDecoder decoder = JwtDecoders.fromIssuerLocation(issuer);
-            decoder.setJwtValidator(new DelegatingOAuth2TokenValidator<>(
-                    JwtValidators.createDefaultWithIssuer(issuer), audience));
+            decoder.setJwtValidator(validator);
             return decoder;
         });
     }
